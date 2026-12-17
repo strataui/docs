@@ -82,7 +82,7 @@ The workspace contains 27 specialized crates organized into cohesive layers:
 - **`strata-devtools`**: In-process HUD, profiler, and Chrome DevTools Protocol (CDP) bridge.
 - **`strata-hot-reload`**: Epoch-staged native dynamic reloading with `HmrCodec` reactive state preservation.
 - **`strata-mcp`** (`strataui/mcp`): JSON-RPC 2.0 Model Context Protocol server for live app inspection and UI automation.
-- **`strata-lsp`** (`strataui/vscode`): Full Language Server Protocol 3.17 server for editor integration.
+- **`strata-lsp`** (language server): Full Language Server Protocol 3.17 server for editor integration.
 
 ### Ecosystem Products & C-FFI
 - **`strata-a11y`**: AccessKit accessibility tree bridge for native screen-readers.

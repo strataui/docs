@@ -1,0 +1,18 @@
+:root {
+  --vp-c-brand-1: #6d8cff;
+  --vp-c-brand-2: #8aa2ff;
+  --vp-c-brand-3: #aebcff;
+  --vp-c-brand-soft: rgba(109, 140, 255, 0.14);
+  --border-accent: rgba(109, 140, 255, 0.35);
+  --vp-home-hero-image-filter: drop-shadow(0 0 40px rgba(109, 140, 255, 0.25));
+}
+
+.VPButton.brand {
+  background: #6d8cff !important;
+  box-shadow: 0 0 20px rgba(109, 140, 255, 0.3) !important;
+}
+
+.VPButton.brand:hover {
+  background: #8aa2ff !important;
+  box-shadow: 0 0 28px rgba(109, 140, 255, 0.45) !important;
+}

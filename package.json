@@ -10,7 +10,16 @@
     "preview": "vitepress preview",
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
-    "docs:preview": "vitepress preview"
+    "docs:preview": "vitepress preview",
+    "build:slate": "vitepress build sites/slate",
+    "build:onyx": "vitepress build sites/onyx",
+    "build:mica": "vitepress build sites/mica",
+    "build:earth": "vitepress build sites/earth",
+    "build:all": "npm run build && npm run build:slate && npm run build:onyx && npm run build:mica && npm run build:earth",
+    "dev:slate": "vitepress dev sites/slate",
+    "dev:onyx": "vitepress dev sites/onyx",
+    "dev:mica": "vitepress dev sites/mica",
+    "dev:earth": "vitepress dev sites/earth"
   },
   "devDependencies": {
     "markdown-it-mathjax3": "^4.3.2",

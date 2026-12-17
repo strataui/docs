@@ -1,6 +1,6 @@
 # strata-lsp
 
-The `strata_lsp` crate provides a pure Rust Language Server Protocol (LSP 3.17) implementation tailored specifically for Project Strata. It delivers real-time syntax and structural diagnostics for `rsx!` markup, context-aware autocomplete for HTML and 3D viewport primitives, atomic Tailwind CSS utility completion with CSS definition hovers, gutter color swatches, and editor color pickers across VS Code, Zed, Neovim, and Sublime Text.
+The `strata_lsp` crate provides a pure Rust Language Server Protocol (LSP 3.17) implementation tailored specifically for Project Strata. It delivers real-time syntax and structural diagnostics for `rsx!` markup, context-aware autocomplete for HTML and 3D viewport primitives, atomic Tailwind CSS utility completion with CSS definition hovers, gutter color swatches, and editor color pickers across Slate, Zed, Neovim, and Sublime Text.
 
 ---
 
@@ -10,7 +10,7 @@ The language server operates as an independent binary communicating over standar
 
 ```mermaid
 graph TD
-    Editor[Editor / IDE Client: VS Code, Zed, Neovim] <-->|JSON-RPC 2.0 over Stdio| JsonRpc[jsonrpc::JsonRpcMessage & Framer]
+    Editor[Editor / IDE Client: Slate, Zed, Neovim] <-->|JSON-RPC 2.0 over Stdio| JsonRpc[jsonrpc::JsonRpcMessage & Framer]
     
     subgraph Language Server Engine
         JsonRpc --> Server[LspServer Coordinator]
@@ -259,66 +259,19 @@ When a developer clicks a color tile in their editor to modify its value, `forma
 
 ## Editor Configuration Guides
 
-### 1. Visual Studio Code
+### 1. Slate
 
-Configure the Strata language client in your VS Code extension or workspace settings:
+Install the `slate.lsp-strata` extension from the Slate Marketplace. It installs `strata-lsp` and enables it for Strata files; uninstalling it stops the server.
 
-`.vscode/settings.json`:
+### Any other LSP client
+
+Point the client at the `strata-lsp` binary over stdio:
+
 ```json
 {
-  "strata.lsp.enable": true,
-  "strata.lsp.serverPath": "strata-lsp",
-  "strata.lsp.trace.server": "verbose"
-}
-```
-
-Client extension activation manifest (`package.json`):
-```json
-{
-  "name": "strata-vscode",
-  "displayName": "Strata Language Support",
-  "version": "0.1.0",
-  "engines": { "vscode": "^1.80.0" },
-  "activationEvents": [
-    "onLanguage:rust"
-  ],
-  "main": "./client/out/extension.js",
-  "contributes": {
-    "languages": [{
-      "id": "rust",
-      "aliases": ["Rust", "rs"]
-    }]
-  }
-}
-```
-
-Client initialization (`client/src/extension.ts`):
-```typescript
-import * as path from 'path';
-import { ExtensionContext, workspace } from 'vscode';
-import { LanguageClient, LanguageClientOptions, ServerOptions } from 'vscode-languageclient/node';
-
-let client: LanguageClient;
-
-export function activate(context: ExtensionContext) {
-    const serverOptions: ServerOptions = {
-        command: 'strata-lsp',
-        args: []
-    };
-
-    const clientOptions: LanguageClientOptions = {
-        documentSelector: [{ scheme: 'file', language: 'rust' }],
-        synchronize: {
-            fileEvents: workspace.createFileSystemWatcher('**/*.rs')
-        }
-    };
-
-    client = new LanguageClient('strata-lsp', 'Strata Language Server', serverOptions, clientOptions);
-    client.start();
-}
-
-export function deactivate(): Thenable<void> | undefined {
-    return client ? client.stop() : undefined;
+  "command": "strata-lsp",
+  "args": [],
+  "filetypes": ["rust"]
 }
 ```
 

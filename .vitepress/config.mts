@@ -5,6 +5,7 @@ export default defineConfig({
   description: 'The High-Performance, Pure Rust Universal Frontend Engine',
   lang: 'en-US',
   cleanUrls: true,
+  srcExclude: ['sites/**', 'README.md'],
   lastUpdated: true,
 
   markdown: {
@@ -30,15 +31,25 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/introduction' },
       { text: 'Architecture', link: '/architecture/overview' },
       { text: 'Ecosystem', link: '/ecosystem/developer-tools' },
-      { text: 'Crates', link: '/crates/core/strata' },
+      { text: 'Crates', link: '/crates/' },
       { text: 'Harnesses', link: '/harnesses/strata-mobile-test' },
       { text: 'Benchmarks', link: '/benchmarks/scorecard' },
       { text: 'Showcase', link: '/showcase/examples' },
       {
-        text: 'v0.1.0',
+        text: 'Products',
+        items: [
+          { text: 'Slate IDE', link: 'https://slate.larvance.com' },
+          { text: 'Onyx Browser', link: 'https://onyx.larvance.com' },
+          { text: 'Mica Engine', link: 'https://mica.larvance.com' },
+          { text: 'Strata Earth', link: 'https://earth.larvance.com' }
+        ]
+      },
+      {
+        text: 'v0.1.8',
         items: [
           { text: 'GitHub Organization', link: 'https://github.com/strataui' },
-          { text: 'Core Repository', link: 'https://github.com/strataui/strata' }
+          { text: 'Core Repository', link: 'https://github.com/strataui/strata' },
+          { text: 'crates.io', link: 'https://crates.io/crates/strata-ui' }
         ]
       }
     ],
@@ -91,6 +102,10 @@ export default defineConfig({
       ],
       '/crates/': [
         {
+          text: 'Overview',
+          items: [{ text: 'Ecosystem Crate Catalog', link: '/crates/' }]
+        },
+        {
           text: 'Core Primitives & Engine (strataui/strata)',
           items: [
             { text: 'strata-ui', link: '/crates/core/strata' },
@@ -103,7 +118,7 @@ export default defineConfig({
           ]
         },
         {
-          text: 'Graphics, Rendering, Universal I/O & Platform',
+          text: 'Graphics, Rendering, I/O & Platform',
           items: [
             { text: 'strata-render', link: '/crates/render/strata-render' },
             { text: 'strata-ui-platform', link: '/crates/render/strata-platform' },
@@ -111,21 +126,29 @@ export default defineConfig({
             { text: 'strata-audio', link: '/crates/render/strata-audio' },
             { text: 'strata-media', link: '/crates/io/strata-media' },
             { text: 'strata-hardware', link: '/crates/io/strata-hardware' },
-            { text: 'strata-tui', link: '/crates/render/strata-tui' }
+            { text: 'strata-tui', link: '/crates/render/strata-tui' },
+            { text: 'strata-earth (strataui/earth)', link: '/crates/geo/strata-earth' }
           ]
         },
         {
-          text: 'Runtime Systems, Mica & Onyx',
+          text: 'Runtime Systems',
           items: [
             { text: 'strata-vfs', link: '/crates/runtime/strata-vfs' },
             { text: 'strata-storage', link: '/crates/runtime/strata-storage' },
             { text: 'strata-device', link: '/crates/runtime/strata-device' },
             { text: 'strata-web-api', link: '/crates/runtime/strata-web-api' },
             { text: 'strata-parallel', link: '/crates/runtime/strata-parallel' },
-            { text: 'strata-ffi', link: '/crates/state/strata-ffi' },
+            { text: 'strata-ffi', link: '/crates/state/strata-ffi' }
+          ]
+        },
+        {
+          text: 'Mica & Onyx',
+          items: [
+            { text: 'mica (strataui/mica)', link: '/crates/runtime/mica' },
             { text: 'strata-js (strataui/mica)', link: '/crates/runtime/strata-js' },
             { text: 'strata-codegen-js (strataui/mica)', link: '/crates/runtime/strata-codegen-js' },
-            { text: 'strata-web-reader (strataui/onyx)', link: '/crates/runtime/strata-web-reader' }
+            { text: 'strata-web-reader (strataui/onyx)', link: '/crates/runtime/strata-web-reader' },
+            { text: 'onyx-reader / onyx-browser', link: '/crates/products/onyx' }
           ]
         },
         {
@@ -135,6 +158,7 @@ export default defineConfig({
             { text: 'strata-icons (strataui/components)', link: '/crates/ui/strata-icons' },
             { text: 'strata-aria (strataui/components)', link: '/crates/core/strata-aria' },
             { text: 'strata-editor (strataui/editor)', link: '/crates/ui/strata-editor' },
+            { text: 'strata-terminal (strataui/terminal)', link: '/crates/ui/strata-terminal' },
             { text: 'strata-router (strataui/kit)', link: '/crates/state/strata-router' },
             { text: 'strata-i18n (strataui/kit)', link: '/crates/ui/strata-i18n' },
             { text: 'strata-ui-store (strataui/kit)', link: '/crates/state/strata-store' },
@@ -142,12 +166,20 @@ export default defineConfig({
           ]
         },
         {
-          text: 'Developer Tooling Crates',
+          text: 'Slate IDE (strataui/slate)',
+          items: [{ text: 'Slate crates & architecture', link: '/crates/products/slate' }]
+        },
+        {
+          text: 'Developer Tooling',
           items: [
             { text: 'strata-ui-cli (strataui/cli)', link: '/crates/tooling/strata-cli' },
+            { text: 'strata-mobile-test (strataui/cli)', link: '/harnesses/strata-mobile-test' },
+            { text: 'strata-sim (strataui/cli)', link: '/harnesses/strata-sim' },
             { text: 'strata-devtools', link: '/crates/tooling/strata-devtools' },
             { text: 'strata-hot-reload', link: '/crates/tooling/strata-hot-reload' },
-            { text: 'strata-lsp (strataui/vscode)', link: '/crates/tooling/strata-lsp' }
+            { text: 'strata-mcp (strataui/mcp)', link: '/crates/tooling/strata-mcp' },
+            { text: 'strata-mdbook (strataui/docs)', link: '/crates/tooling/strata-mdbook' },
+            { text: 'strata-lsp', link: '/crates/tooling/strata-lsp' }
           ]
         }
       ],
@@ -185,7 +217,7 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/larvance/strata' }
+      { icon: 'github', link: 'https://github.com/strataui/strata' }
     ],
 
     search: {

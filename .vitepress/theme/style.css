@@ -346,3 +346,57 @@ tr:last-child td {
   margin-top: 4px;
   line-height: 1.4;
 }
+
+
+/* Product showcase cards */
+.strata-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.product-card {
+  display: block;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--bg-surface-1);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-card:hover {
+  background: var(--bg-surface-2);
+  border-color: var(--border-active);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.product-card .product-name {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.product-card .product-tag {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: var(--vp-font-family-mono);
+  color: var(--vp-c-brand-3);
+}
+
+.product-card p {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.VPFeature .icon svg {
+  color: var(--vp-c-brand-3);
+}

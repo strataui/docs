@@ -25,25 +25,9 @@ Strata includes a full-featured **Language Server Protocol 3.17** implementation
 
 ## Editor Integrations
 
-### VS Code Extension
+### Slate
 
-Install the official Strata extension from the Visual Studio Code Marketplace or package locally:
-
-```bash
-cd editors/vscode
-npm install
-npm run package
-code --install-extension strata-0.1.0.vsix
-```
-
-Configuration in `.vscode/settings.json`:
-```json
-{
-  "strata.lsp.serverPath": "strata-lsp",
-  "strata.autocomplete.tailwind": true,
-  "strata.hover.cssPreview": true
-}
-```
+Install the `slate.lsp-strata` extension from the Slate Marketplace. It installs `strata-lsp` and enables it; uninstalling the extension stops the server.
 
 ---
 

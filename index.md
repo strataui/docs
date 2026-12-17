@@ -17,25 +17,25 @@ hero:
       link: /architecture/overview
     - theme: alt
       text: GitHub
-      link: https://github.com/larvance/strata
+      link: https://github.com/strataui/strata
 
 features:
-  - icon: "[SYS]"
+  - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg>'
     title: Zero Chromium Architecture
     details: Eliminates heavy WebViews, CEF, and V8 runtimes. Starts up in under 8ms with an idle memory footprint below 3MB.
-  - icon: "[DAG]"
+  - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M8 6h8M7 8l4 8M17 8l-4 8"/></svg>'
     title: Reactive Signals DAG
     details: Fine-grained reactivity via use_signal and use_effect. Direct node mutation without virtual DOM dirty reconciliation overhead.
-  - icon: "[CSS]"
+  - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>'
     title: Pixel-Perfect Layout Parity
     details: Spec-compliant CSS Box Model, Flexbox Level 1, and Grid Level 2 solvers with subpixel text shaping and HarfBuzz fonts.
-  - icon: "[PAR]"
+  - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 3v6M15 9v6M9 15v6"/></svg>'
     title: Multi-Threaded Subtrees
     details: Parallel subtree reconciliation across Rayon work-stealing threads based on the 5 Axioms of Layout Containment.
-  - icon: "[GPU]"
+  - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>'
     title: Analytical GPU & SDF Pipeline
     details: Direct Vulkan, Metal, Direct3D 12, and WebGPU backends with Slug-tier cubic Bezier font and curve rasterization.
-  - icon: "[UNI]"
+  - icon: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="10" rx="1.5"/><rect x="14" y="10" width="7" height="10" rx="1.5"/><path d="M7 18h4"/></svg>'
     title: Universal Multi-Target Engine
     details: Write once in RSX and compile to native Desktop (macOS/Win/Linux), Mobile (iOS/Android), Web (WASM/JS), and Terminal (TUI).
 ---
@@ -62,6 +62,35 @@ features:
     <div class="card-desc">Direct GPU presentation pipeline with zero frame tearing.</div>
   </div>
 </div>
+
+<div class="strata-products">
+  <a class="product-card" href="https://slate.larvance.com">
+    <div class="product-name">Slate</div>
+    <div class="product-tag">Code editor and IDE</div>
+    <p>47 built-in languages, live syntax errors, language servers as installable extensions and an online signed Marketplace.</p>
+  </a>
+  <a class="product-card" href="https://onyx.larvance.com">
+    <div class="product-name">Onyx</div>
+    <div class="product-tag">Web browser</div>
+    <p>A zero-Chromium browser in pure Rust, rendering through Strata and scripting through Mica.</p>
+  </a>
+  <a class="product-card" href="https://mica.larvance.com">
+    <div class="product-name">Mica</div>
+    <div class="product-tag">JavaScript runtime</div>
+    <p>A pure-Rust ECMAScript runtime with a W3C DOM simulation and no V8.</p>
+  </a>
+  <a class="product-card" href="https://earth.larvance.com">
+    <div class="product-name">Earth</div>
+    <div class="product-tag">Geospatial engine</div>
+    <p>f64 WGS84 geodesy, quadtree tile streaming and orbital-to-street-level cameras.</p>
+  </a>
+</div>
+
+## One Engine, Many Products
+
+Strata powers a family of independent products. Each has its own site and documentation, and every crate they use is cataloged in the [Ecosystem Crate Catalog](/crates/).
+
+---
 
 ## Declarative RSX Meets Pure Rust Performance
 

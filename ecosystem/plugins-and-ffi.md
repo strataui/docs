@@ -42,7 +42,7 @@ enabled = ["asset-optimizer"]
 
 ## Sandboxed WASM Plugin Runtime (`strata_plugin_runtime`)
 
-For applications that need user-authored or third-party extensions (like Figma, VS Code, or Obsidian plugins), Strata provides a sandboxed WebAssembly host:
+For applications that need user-authored or third-party extensions (like Figma or Obsidian plugins), Strata provides a sandboxed WebAssembly host:
 
 - **Isolated Execution**: Third-party plugins execute in memory-isolated WASM instances.
 - **Controlled Capabilities**: Host applications declare fine-grained permissions (file access, network sockets, UI injection).
